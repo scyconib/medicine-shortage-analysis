@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>의약품 공급부족 연구 인터랙티브 웹 시연</title>
+
+
+<style>
+:root{
+  /* 기본 테마 */
+  --bg:#faf6f7;
+  --panel:#ffffff;
+  --ink:#30232a;
+  --muted:#81717a;
+  --line:#eee2e7;
+
+  /* 버건디 UI 컬러 */
+  --navy:#981b45;
+  --blue:#b64d70;
+  --teal:#9b3158;
+  --orange:#c58b55;
+  --red:#b83b55;
+  --soft:#f8eaf0;
+
+  /* 그래프 전용 녹색 팔레트 */
+  --chart-1:#245C45;
+  --chart-2:#398568;
+  --chart-3:#72A98B;
+  --chart-4:#B4D2BE;
+  --chart-5:#DCEBE1;
+
+  --shadow:0 12px 32px rgba(100,25,53,.07);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Inter,"Pretendard","Noto Sans KR",Arial,sans-serif;
+  line-height:1.55
+}
+
+/* 상단 헤더 */
+header{
+  background:linear-gradient(115deg,#64112f,#981b45,#b34268);
+  color:#fff;
+  padding:30px max(22px,calc((100% - 1180px)/2)) 28px
+}
+
+.eyebrow{
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#f0c6d5;
+  font-weight:700
+}
+
+h1{
+  font-size:clamp(24px,4vw,38px);
+  line-height:1.25;
+  margin:10px 0 9px;
+  max-width:900px
+}
+
+.subtitle{
+  color:#f3dce5;
+  max-width:850px;
+  font-size:14px
+}
+
+.header-meta{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:20px
+}
+
+.pill{
+  border:1px solid #ffffff42;
+  border-radius:999px;
+  padding:5px 10px;
+  font-size:12px;
+  color:#f8e8ee
+}
+
+/* 전체 레이아웃 */
+.shell{
+  max-width:1180px;
+  margin:0 auto;
+  padding:22px
+}
+
+nav{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:0 0 20px
+}
+
+/* 메뉴 및 버튼 */
+nav button,.seg button,.action{
+  border:1px solid var(--line);
+  background:#fff;
+  color:#684452;
+  border-radius:10px;
+  padding:10px 14px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s
+}
+
+nav button.active,
+.seg button.active{
+  background:var(--navy);
+  color:#fff;
+  border-color:var(--navy)
+}
+
+button:hover{filter:brightness(.97)}
+
+button:focus,input:focus,select:focus{
+  outline:3px solid #e8b8ca;
+  outline-offset:2px
+}
+
+/* 페이지 */
+.page{display:none}
+.page.active{display:block}
+
+/* 카드 및 그리드 */
+.grid{display:grid;gap:16px}
+
+.kpis{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  margin-bottom:16px
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:20px;
+  box-shadow:var(--shadow)
+}
+
+.kpi-label{
+  color:var(--muted);
+  font-size:13px;
+  font-weight:650
+}
+
+.kpi-value{
+  font-size:30px;
+  font-weight:800;
+  letter-spacing:-.04em;
+  margin:6px 0 2px;
+  color:var(--navy)
+}
+
+.kpi-note{
+  font-size:12px;
+  color:var(--muted)
+}
+
+.two{grid-template-columns:1.15fr .85fr}
+.three{grid-template-columns:repeat(3,1fr)}
+
+/* 제목 */
+h2{
+  font-size:22px;
+  margin:0 0 6px;
+  color:var(--navy)
+}
+
+h3{
+  font-size:16px;
+  margin:0 0 12px;
+  color:#71334b
+}
+
+.lead{
+  color:var(--muted);
+  font-size:14px;
+  margin:0 0 18px
+}
+
+.small{
+  font-size:12px;
+  color:var(--muted)
+}
+
+/* 그래프 공통 */
+.chart-wrap{
+  width:100%;
+  overflow:hidden
+}
+
+.chart-wrap svg{
+  width:100%;
+  height:auto;
+  display:block
+}
+
+/* 그래프 막대 */
+.bar-1{fill:var(--chart-1)}
+.bar-2{fill:var(--chart-2)}
+.bar-3{fill:var(--chart-3)}
+.bar-4{fill:var(--chart-4)}
+.bar-5{fill:var(--chart-5)}
+
+/* 그래프 선 */
+.line-1{
+  stroke:var(--chart-1);
+  fill:none
+}
+
+.line-2{
+  stroke:var(--chart-2);
+  fill:none
+}
+
+.line-3{
+  stroke:var(--chart-3);
+  fill:none
+}
+
+/* 그래프 점 */
+.point-1{fill:var(--chart-1)}
+.point-2{fill:var(--chart-2)}
+.point-3{fill:var(--chart-3)}
+
+/* 그래프 강조 */
+.chart-highlight{
+  fill:var(--chart-3)
+}
+
+/* 그래프 범례 */
+.legend{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:8px
+}
+
+.dot{
+  display:inline-block;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  margin-right:5px
+}
+
+.dot.green-1{background:var(--chart-1)}
+.dot.green-2{background:var(--chart-2)}
+.dot.green-3{background:var(--chart-3)}
+.dot.green-4{background:var(--chart-4)}
+.dot.green-5{background:var(--chart-5)}
+
+/* 안내 박스 */
+.callout{
+  border-left:4px solid var(--navy);
+  background:#f9edf2;
+  padding:13px 15px;
+  border-radius:0 10px 10px 0;
+  font-size:13px;
+  margin-top:14px
+}
+
+.warning{
+  border-left:4px solid var(--orange);
+  background:#fff7ef;
+  padding:13px 15px;
+  border-radius:0 10px 10px 0;
+  font-size:13px;
+  margin-top:14px
+}
+
+/* 선택 버튼 */
+.seg{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin:12px 0 16px
+}
+
+.seg button{
+  font-size:12px;
+  padding:8px 11px
+}
+
+/* 통계 수치 */
+.stat-row{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:11px 0;
+  border-bottom:1px solid var(--line);
+  font-size:13px
+}
+
+.stat-row:last-child{border:0}
+.stat-row strong{color:var(--navy)}
+
+/* 진행 막대 */
+.barline{
+  height:11px;
+  background:#f1e5ea;
+  border-radius:20px;
+  overflow:hidden;
+  margin:7px 0 12px
+}
+
+.barline span{
+  display:block;
+  height:100%;
+  border-radius:20px;
+  background:linear-gradient(90deg,#981b45,#c56a89)
+}
+
+/* 표 */
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px
+}
+
+th,td{
+  text-align:left;
+  padding:11px 9px;
+  border-bottom:1px solid var(--line)
+}
+
+th{
+  color:#71334b;
+  background:#faf1f4;
+  font-weight:700
+}
+
+td:last-child,th:last-child{text-align:right}
+
+/* 태그 */
+.tag{
+  font-size:11px;
+  padding:3px 8px;
+  border-radius:99px;
+  background:#f8eaf0;
+  color:#981b45;
+  font-weight:700
+}
+
+/* 주요 지표 */
+.metric{
+  font-size:26px;
+  font-weight:800;
+  color:var(--navy)
+}
+
+.metric-sub{
+  font-size:12px;
+  color:var(--muted)
+}
+
+/* 분석 방법 카드 */
+.method-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-top:14px
+}
+
+.method{
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fdf9fa
+}
+
+.method b{
+  display:block;
+  color:var(--navy);
+  font-size:13px;
+  margin-bottom:4px
+}
+
+.method span{
+  font-size:12px;
+  color:var(--muted)
+}
+
+/* QR 영역 */
+.qrbox{
+  display:grid;
+  grid-template-columns:1fr 190px;
+  gap:20px;
+  align-items:center
+}
+
+.qrframe{
+  border:1px dashed #d8b8c5;
+  border-radius:14px;
+  min-height:170px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#fdf9fa;
+  padding:12px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px
+}
+
+/* 입력창 */
+input{
+  width:100%;
+  padding:11px 12px;
+  border:1px solid #e5d1d9;
+  border-radius:9px;
+  font-size:14px;
+  margin:7px 0 10px
+}
+
+/* 하단 */
+footer{
+  max-width:1180px;
+  margin:0 auto;
+  padding:8px 22px 32px;
+  color:#8d7b83;
+  font-size:11px
+}
+
+/* 반응형 */
+@media(max-width:850px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .two,.three{grid-template-columns:1fr}
+  .method-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:520px){
+  .shell{padding:14px}
+  .kpis{
+    grid-template-columns:1fr 1fr;
+    gap:9px
+  }
+  .card{padding:15px}
+  .kpi-value{font-size:25px}
+  .qrbox{grid-template-columns:1fr}
+  .qrframe{min-height:150px}
+}
+</style>
+
+
+</head>
+<body>
+<header>
+  <div class="eyebrow">RESEARCH DEMO · 2026 KOREA DIGITAL INDUSTRY CONFERENCE</div>
+  <h1>국내 의약품 공급부족의 반복 양상과<br>수입 의존의 관련성</h1>
+  <div class="subtitle">공공데이터 연계를 통한 공급부족 보고 패턴, 완제품 수입 구조, 원료 제조국 구성 및 위험군 선별 결과를 탐색하는 인터랙티브 연구 시연</div>
+  <div class="header-meta"><span class="pill">덕성여자대학교 데이터사이언스학과</span><span class="pill">김유민 · 신채연 · 문지훈</span><span class="pill">2023–2025 분석 / 2026.10 보고자료 포함</span></div>
+</header>
+<main class="shell">
+<nav aria-label="연구 시연 메뉴">
+<button class="active" data-page="overview">연구 한눈에 보기</button>
+<button data-page="method">자료·분석 방법</button>
+<button data-page="repeat">반복 보고</button>
+<button data-page="import">수입·원료 구조</button>
+<button data-page="risk">위험군 선별</button>
+</nav>
+
+<section id="overview" class="page active">
+  <div class="grid kpis">
+    <div class="card"><div class="kpi-label">반복 보고 성분·제형군</div><div class="kpi-value">28.4%</div><div class="kpi-note">57 / 201개 군</div></div>
+    <div class="card"><div class="kpi-label">수입 완제품 보고 오즈비</div><div class="kpi-value">1.63배</div><div class="kpi-note">95% CI 1.14–2.32</div></div>
+    <div class="card"><div class="kpi-label">원료 제조국 비중 OR</div><div class="kpi-value">2.58</div><div class="kpi-note">중국·인도 제조소 비중 · 95% CI 1.08–6.19</div></div>
+    <div class="card"><div class="kpi-label">위험군 선별 AUC</div><div class="kpi-value">0.65</div><div class="kpi-note">GBM · 2025년 시간 분할 평가</div></div>
+  </div>
+  <div class="grid two">
+    <div class="card">
+      <h2>연구 질문</h2><p class="lead">공급 구조는 의약품 공급부족 보고의 발생과 반복을 얼마나 설명하는가?</p>
+      <div class="stat-row"><span><b>RQ1 · 반복 양상</b><br><span class="small">같은 성분·제형에서 보고가 얼마나 반복되고, 어느 업체가 다시 보고하는가?</span></span></div>
+      <div class="stat-row"><span><b>RQ2 · 수입 의존</b><br><span class="small">완제품 수입 및 원료 제조국 구성은 보고와 관련되는가?</span></span></div>
+      <div class="stat-row"><span><b>RQ3 · 감시 활용</b><br><span class="small">공급 구조를 이용해 다음 해 보고 품목을 포착할 수 있는가?</span></span></div>
+    
+    </div>
+    <div class="card">
+      <h2>연구 결과 요약</h2><p class="lead"></p>
+      <div class="stat-row"><span>반복 보고 성분·제형군</span><strong>57 / 201</strong></div>
+      <div class="stat-row"><span>반복군 중 보고 업체가 1곳인 군</span><strong>51 / 57</strong></div>
+      <div class="stat-row"><span>보고 품목 중 반복 보고</span><strong>45 / 179</strong></div>
+      <div class="stat-row"><span>수입 여부와 반복 보고 오즈비</span><strong>0.60</strong></div>
+      <div class="stat-row"><span>위험군에 포함된 실제 보고 품목</span><strong>6 / 41 (14.6%)</strong></div>
+      <div class="warning">오즈비는 인과효과가 아니라 관찰 자료에서 추정한 관련성이다. 각 분석은 분모와 분석 대상이 서로 다르다.</div>
+    </div>
+  </div>
+</section>
+<section id="method" class="page">
+  <div class="card">
+    <h2>자료 연계 및 분석 설계</h2><p class="lead">
+    <table>
+      <thead><tr><th>자료</th><th>연계·활용 목적</th></tr></thead>
+      <tbody>
+        <tr><td>식약처 의약품 공급부족 보고</td><td>보고 품목·업체·날짜·사유 확인</td></tr>
+        <tr><td>심평원 생산·수입·공급 중단 보고대상 의약품 목록</td><td>연도별 보고율의 비교 대상 설정</td></tr>
+        <tr><td>식약처 의약품 생산·수입 실적</td><td>품목기준코드로 완제품 국내 생산·수입 구분</td></tr>
+        <tr><td>식약처 원료의약품 등록자료(DMF)</td><td>성분명·사업자번호로 등록 제조소 국가 구성 확인</td></tr>
+      </tbody>
+    </table>
+    <h3 style="margin-top:22px">분석 단위와 모형</h3>
+    <div class="method-grid">
+      <div class="method"><b>반복 보고 분석</b><span>326개 사건 · 201개 성분·제형군</span></div>
+      <div class="method"><b>연간 보고 분석</b><span>7,216개 품목·연도 관측치</span></div>
+      <div class="method"><b>원료 제조국 분석</b><span>DMF 연계 단일 성분 3,204개 품목·연도</span></div>
+      <div class="method"><b>위험군 평가</b><span>2023–2024 학습 → 2025 평가</span></div>
+    </div>
+    <div class="callout">이진 결과(보고 여부·반복 여부)를 분석하기 위해 로지스틱 회귀를 적용하고 오즈비(OR)로 관련성을 제시함. 연간 보고 모형에는 고시 지정 기준·주사제 여부·연도를 포함했고, 품목 단위 군집 강건 표준오차를 적용함.</div>
+  </div>
+</section>
+
+<section id="repeat" class="page">
+  <div class="card">
+    <h2>반복 보고 양상</h2><p class="lead">보고 사건을 통합한 뒤 성분·제형군과 품목 단위의 반복 여부를 살펴봄</p>
+    <div class="grid two">
+      <div>
+        <h3>성분·제형군의 반복 보고</h3>
+        <div class="chart-wrap"><svg viewBox="0 0 520 245" role="img" aria-label="201개 성분제형군 중 반복 보고 57개, 1회 보고 144개">
+          <text x="22" y="28" font-size="13" fill="#526174">전체 201개 성분·제형군</text>
+          <rect x="22" y="55" width="460" height="35" rx="8" fill="#edf0f4"/>
+          <rect x="22" y="55" width="130.45" height="35" rx="8" fill="#245C45"/>
+          <text x="22" y="120" font-size="24" font-weight="800" fill="#981b45">57개</text><text x="22" y="142" font-size="12" fill="#687385">2회 이상 보고 · 28.4%</text>
+          <text x="260" y="120" font-size="24" font-weight="800" fill="#981b45">144개</text><text x="260" y="142" font-size="12" fill="#687385">1회 보고 · 71.6%</text>
+          <rect x="22" y="169" width="9" height="9" rx="2" fill="#245C45"/><text x="37" y="178" font-size="11" fill="#687385">반복 보고</text>
+          <rect x="140" y="169" width="9" height="9" rx="2" fill="#edf0f4" stroke="#cbd5e1"/><text x="155" y="178" font-size="11" fill="#687385">1회 보고</text>
+          <text x="22" y="218" font-size="11" fill="#687385">반복 보고군 57개 중 51개는 보고 업체가 1곳이었음.</text>
+        </svg></div>
+      </div>
+      <div>
+        <h3>보고 품목 단위의 반복</h3>
+        <div class="metric">25.1%</div><div class="metric-sub">45 / 179개 보고 품목에서 두 차례 이상 보고</div>
+        <div class="barline"><span style="width:25.1%;background:#398568"></span></div>
+        <div class="stat-row"><span>반복 보고 품목</span><strong>45개</strong></div>
+        <div class="stat-row"><span>반복 보고가 확인되지 않은 품목</span><strong>134개</strong></div>
+        <div class="stat-row"><span>수입 여부와 반복 보고 OR</span><strong>0.60</strong></div>
+        <div class="small">95% 신뢰구간 0.29–1.24 · 신뢰구간이 1을 포함하므로 통계적으로 유의한 관련성이 확인되지 않음.</div>
+      </div>
+    </div>
+    <div class="callout">해석: 반복 보고는 동일 업체의 재보고에 집중되는 경향을 보였다. 다만 보고 업체 수만으로 해당 성분·제형의 전체 공급 업체 수를 판단할 수는 없다.</div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>반복 분석의 전처리 흐름</h3>
+    <div class="method-grid">
+      <div class="method"><b>원자료 774건</b><span>공급부족 보고 원자료</span></div>
+      <div class="method"><b>삭제·취하 40건 제외</b><span>분석 기간 2023.01–2026.10</span></div>
+      <div class="method"><b>387건 선정</b><span>분석 기간 내 보고</span></div>
+      <div class="method"><b>326개 사건</b><span>동일 업체·날짜·성분·제형의 규격별 기록 통합</span></div>
+    </div>
+    <p class="small">최종 반복 분석 단위: 201개 성분·제형군.</p>
+  </div>
+</section>
+
+<section id="import" class="page">
+  <div class="card">
+    <h2>완제품 수입 여부와 보고 관련성</h2><p class="lead">고시 지정 기준, 주사제 여부, 연도를 보정한 로지스틱 회귀 결과.</p>
+    <div class="seg" role="group" aria-label="오즈비 지표 선택">
+      <button class="active" data-or="finished">완제품 수입 여부</button>
+      <button data-or="api">중국·인도 원료 제조소 비중</button>
+      <button data-or="repeat">반복 보고</button>
+    </div>
+    <div class="grid two">
+      <div class="card" style="box-shadow:none;background:#fbfcfe">
+        <div id="orTitle" class="kpi-label">수입 완제품 vs 국내 생산품</div>
+        <div id="orValue" class="kpi-value">1.63</div>
+        <div id="orCI" class="kpi-note">95% 신뢰구간 1.14–2.32</div>
+        <div class="chart-wrap" style="margin-top:15px"><svg id="orPlot" viewBox="0 0 520 150" role="img" aria-label="오즈비와 95퍼센트 신뢰구간"></svg></div>
+        <div class="small">세로 기준선 OR=1은 두 집단의 오즈가 같은 기준점이야. 신뢰구간이 1을 포함하는지도 함께 확인해야 해.</div>
+      </div>
+      <div>
+        <h3>보고 사유의 차이</h3>
+        <p class="small">수입 여부를 확인한 보고 사유 298건의 주요 언급률</p>
+        <div class="stat-row"><span>원료 수급 언급 · 국내 생산품</span><strong>37.3%</strong></div><div class="barline"><span style="width:37.3%;background:#245C45"></span></div>
+        <div class="stat-row"><span>원료 수급 언급 · 수입품</span><strong>9.1%</strong></div><div class="barline"><span style="width:9.1%;background:#B4D2BE"></span></div>
+        <div class="stat-row"><span>해외 제조원·출하 지연 · 국내 생산품</span><strong>8.2%</strong></div><div class="barline"><span style="width:8.2%;background:#72A98B"></span></div>
+        <div class="stat-row"><span>해외 제조원·출하 지연 · 수입품</span><strong>31.1%</strong></div><div class="barline"><span style="width:31.1%;background:#e59a43"></span></div>
+      </div>
+    </div>
+    <div id="orInterpret" class="callout">수입 완제품의 보고 오즈는 국내 생산품보다 높았다. 이는 관찰 자료에서 확인된 조건부 관련성이며, 수입이 공급부족을 유발했다는 인과관계로 해석하면 안 된다.</div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>원료 제조국 분석</h3>
+    <div class="grid three">
+      <div><div class="metric">3,204</div><div class="metric-sub">DMF가 연결된 단일 성분 품목·연도</div></div>
+      <div><div class="metric">63건</div><div class="metric-sub">해당 하위표본의 공급부족 보고</div></div>
+      <div><div class="metric">2.58</div><div class="metric-sub">중국·인도 소재 제조소 비중 OR</div></div>
+    </div>
+    <div class="warning">중국·인도 제조소 비중은 등록된 전체 제조소 중 해당 국가 소재 제조소의 비중이야. 실제 원료 조달량이나 구매 비중을 의미하지 않으며, 분석은 DMF 연계 단일 성분 하위표본에 한정돼.</div>
+  </div>
+</section>
+
+<section id="risk" class="page">
+  <div class="card">
+    <h2>2025년 위험군 선별 성능</h2><p class="lead">2023–2024년 자료로 학습하고, 시간상 이후인 2025년 품목에 적용한 후향적 평가.</p>
+    <div class="grid kpis">
+      <div class="card"><div class="kpi-label">평가 품목</div><div class="kpi-value">2,491</div><div class="kpi-note">2025년</div></div>
+      <div class="card"><div class="kpi-label">위험군 규모</div><div class="kpi-value">249</div><div class="kpi-note">상위 10%</div></div>
+      <div class="card"><div class="kpi-label">실제 보고 품목</div><div class="kpi-value">41</div><div class="kpi-note">2025년 관측</div></div>
+      <div class="card"><div class="kpi-label">위험군 포착률</div><div class="kpi-value">14.6%</div><div class="kpi-note">6 / 41개</div></div>
+    </div>
+    <div class="grid two">
+      <div>
+        <h3>실제 보고 품목의 위험군 포함 여부</h3>
+        <div class="chart-wrap"><svg viewBox="0 0 520 210" role="img" aria-label="실제 보고 품목 41개 중 위험군 6개, 위험군 밖 35개">
+          <text x="18" y="25" font-size="12" fill="#526174">실제 보고 품목 41개</text>
+          <rect x="18" y="43" width="480" height="40" rx="8" fill="#edf0f4"/>
+          <rect x="18" y="43" width="70.24" height="40" rx="8" fill="#398568"/>
+          <text x="18" y="119" font-size="25" font-weight="800" fill="#981b45">6개</text><text x="18" y="140" font-size="12" fill="#687385">위험군 포함 · 14.6%</text>
+          <text x="260" y="119" font-size="25" font-weight="800" fill="#981b45">35개</text><text x="260" y="140" font-size="12" fill="#687385">위험군 밖 · 85.4%</text>
+          <text x="18" y="181" font-size="11" fill="#687385">위험군 밖에 실제 보고 품목의 다수가 분포했음.</text>
+        </svg></div>
+      </div>
+      <div>
+        <h3>집단별 보고율</h3>
+        <div class="stat-row"><span>위험군 249개 중 보고</span><strong>6개 · 2.4%</strong></div><div class="barline"><span style="width:80%;background:#398568"></span></div>
+        <div class="stat-row"><span>그 외 2,242개 중 보고</span><strong>35개 · 1.6%</strong></div><div class="barline"><span style="width:53.3%;background:#B4D2BE"></span></div>
+        <div class="metric">AUC 0.65</div><div class="metric-sub">비교 모형 중 GBM의 2025년 AUC가 가장 높아 적용</div>
+      </div>
+    </div>
+    <div class="warning">위험군의 보고율은 그 외 집단보다 높았지만, 실제 보고 품목의 85.4%는 위험군 밖에 있었음. 구조 정보만으로 감시 대상을 확정하기보다, 의료기관·약국의 주문 미충족과 도매 재고 감소 같은 현장 신호를 함께 반영해야 함.</div>
+  </div>
+</section>
+
+
+<footer>자료 출처: 사용자가 제공한 학술대회 발표자료 및 논문 원고. 본 웹 시연은 논문에 명시된 집계 결과를 시각화한 것이며, 원자료의 개별 품목 레코드를 제공하거나 재현하지 않음.</footer>
+
+<script>
+const navButtons=[...document.querySelectorAll('nav button')];
+navButtons.forEach(b=>b.addEventListener('click',()=>{
+  navButtons.forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===b.dataset.page));
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+const orData={
+ finished:{title:'수입 완제품 vs 국내 생산품',value:'1.63',ci:'95% 신뢰구간 1.14–2.32',low:1.14,high:2.32,min:0,max:3,interpret:'수입 완제품의 보고 오즈는 국내 생산품보다 높았다. 이는 고시 지정 기준·주사제 여부·연도를 보정한 조건부 관련성이며, 수입이 공급부족을 유발했다는 인과관계로 해석하면 안 된다.'},
+ api:{title:'중국·인도 제조소 비중 증가',value:'2.58',ci:'95% 신뢰구간 1.08–6.19',low:1.08,high:6.19,min:0,max:7,interpret:'DMF가 연결된 단일 성분 하위표본에서 중국·인도 소재 제조소 비중은 보고와 양의 관련성을 보였다. 등록 제조소 비중은 실제 원료 조달량이 아니며, 이 분석 결과를 전체 품목으로 일반화하면 안 된다.'},
+ repeat:{title:'수입 여부와 반복 보고',value:'0.60',ci:'95% 신뢰구간 0.29–1.24',low:0.29,high:1.24,min:0,max:2,interpret:'신뢰구간이 OR=1을 포함하므로 수입 여부와 반복 보고의 통계적으로 유의한 관련성은 확인되지 않았다.'}
+};
+function drawOR(key){
+ const d=orData[key];document.getElementById('orTitle').textContent=d.title;document.getElementById('orValue').textContent=d.value;document.getElementById('orCI').textContent=d.ci;document.getElementById('orInterpret').textContent=d.interpret;
+ const x=v=>35+(v-d.min)/(d.max-d.min)*450;const svg=document.getElementById('orPlot');
+ const ticks=[0,1,2,3,4,5,6,7].filter(v=>v>=d.min&&v<=d.max);
+ svg.innerHTML=`<line x1="35" y1="76" x2="485" y2="76" stroke="#dbe2ea" stroke-width="2"/>`+
+ ticks.map(v=>`<line x1="${x(v)}" y1="70" x2="${x(v)}" y2="83" stroke="#9aa8b8"/><text x="${x(v)}" y="105" text-anchor="middle" font-size="11" fill="#687385">${v}</text>`).join('')+
+ `<line x1="${x(1)}" y1="35" x2="${x(1)}" y2="90" stroke="#e59a43" stroke-dasharray="4 4" stroke-width="2"/>`+
+ `<line x1="${x(d.low)}" y1="58" x2="${x(d.high)}" y2="58" stroke="#245C45" stroke-width="5" stroke-linecap="round"/>`+
+ `<line x1="${x(d.low)}" y1="48" x2="${x(d.low)}" y2="68" stroke="#245C45" stroke-width="2"/>`+
+ `<line x1="${x(d.high)}" y1="48" x2="${x(d.high)}" y2="68" stroke="#245C45" stroke-width="2"/>`+
+ `<circle cx="${x(Number(d.value))}" cy="58" r="8" fill="#398568" stroke="white" stroke-width="3"/>`+
+ `<text x="${x(Number(d.value))}" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#981b45">OR ${d.value}</text>`+
+ `<text x="${x(1)}" y="125" text-anchor="middle" font-size="10" fill="#b77826">기준선 OR=1</text>`;
+}
+document.querySelectorAll('[data-or]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-or]').forEach(x=>x.classList.toggle('active',x===b));drawOR(b.dataset.or);
+}));
+drawOR('finished');
+document.getElementById('makeQr').addEventListener('click',()=>{
+ const url=document.getElementById('publicUrl').value.trim(),frame=document.getElementById('qrFrame');
+ if(!url||!/^https?:\/\//i.test(url)){frame.textContent='https://로 시작하는 공개 주소를 입력해줘.';return;}
+ if(!window.QRCode){const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=()=>make(url);s.onerror=()=>frame.textContent='QR 라이브러리를 불러오지 못했어. 인터넷 연결을 확인해줘.';document.head.appendChild(s);}else make(url);
+ function make(u){frame.innerHTML='';new QRCode(frame,{text:u,width:150,height:150,colorDark:'#981b45',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});}
+});
+document.getElementById('copyUrl').addEventListener('click',async()=>{
+ const v=document.getElementById('publicUrl').value.trim();if(!v)return;
+ try{await navigator.clipboard.writeText(v);alert('주소를 복사했어.');}catch(e){alert('주소를 선택해 직접 복사해줘.');}
+});
+</script>
+</body>
+</html>
