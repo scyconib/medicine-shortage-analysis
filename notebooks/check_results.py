@@ -1,4 +1,3 @@
-"""논문 수치 자동 대조: 01~10 노트북을 모두 실행한 뒤  python code/check_results.py"""
 import os, json, numpy as np, pandas as pd, statsmodels.formula.api as smf
 W = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'work') + '/'
 ok = True
