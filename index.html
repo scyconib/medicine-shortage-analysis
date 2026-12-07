@@ -474,9 +474,9 @@ footer{
 <section id="overview" class="page active">
   <div class="grid kpis">
     <div class="card"><div class="kpi-label">반복 보고 성분·제형군</div><div class="kpi-value">28.4%</div><div class="kpi-note">57 / 201개 군</div></div>
-    <div class="card"><div class="kpi-label">수입 완제품 보고 오즈비</div><div class="kpi-value">1.63배</div><div class="kpi-note">95% CI 1.14–2.32</div></div>
-    <div class="card"><div class="kpi-label">원료 제조국 비중 OR</div><div class="kpi-value">2.58배</div><div class="kpi-note">중국·인도 제조소 비중 · 95% CI 1.08–6.19</div></div>
-    <div class="card"><div class="kpi-label">위험군 선별 AUC</div><div class="kpi-value">0.65배</div><div class="kpi-note">GBM · 2025년 시간 분할 평가</div></div>
+    <div class="card"><div class="kpi-label">수입 완제품 보고 오즈비</div><div class="kpi-value">OR = 1.63</div><div class="kpi-note">95% CI: 1.14–2.32</div></div>
+    <div class="card"><div class="kpi-label">원료 제조국 비중 오즈비</div><div class="kpi-value">OR = 2.58</div><div class="kpi-note">중국·인도 제조소 비중 · 95% CI: 1.08–6.19</div></div>
+    <div class="card"><div class="kpi-label">위험군 선별 AUC</div><div class="kpi-value">0.65</div><div class="kpi-note">GBM · 2025년 시간 분할 평가</div></div>
   </div>
   <div class="grid two">
     <div class="card">
@@ -491,7 +491,7 @@ footer{
       <div class="stat-row"><span>반복 보고 성분·제형군</span><strong>57 / 201</strong></div>
       <div class="stat-row"><span>반복군 중 보고 업체가 1곳인 군</span><strong>51 / 57</strong></div>
       <div class="stat-row"><span>보고 품목 중 반복 보고</span><strong>45 / 179</strong></div>
-      <div class="stat-row"><span>수입 여부와 반복 보고 오즈비</span><strong>0.60</strong></div>
+      <div class="stat-row"><span>수입 여부와 반복 보고 오즈비</span><strong>OR = 0.60</strong></div>
       <div class="stat-row"><span>위험군에 포함된 실제 보고 품목</span><strong>6 / 41 (14.6%)</strong></div>
       <div class="warning">오즈비는 인과효과가 아니라 관찰 자료에서 추정한 관련성이다. 각 분석은 분모와 분석 대상이 서로 다르다.</div>
     </div>
@@ -543,8 +543,8 @@ footer{
         <div class="barline"><span style="width:25.1%;background:#398568"></span></div>
         <div class="stat-row"><span>반복 보고 품목</span><strong>45개</strong></div>
         <div class="stat-row"><span>반복 보고가 확인되지 않은 품목</span><strong>134개</strong></div>
-        <div class="stat-row"><span>수입 여부와 반복 보고 OR</span><strong>0.60</strong></div>
-        <div class="small">95% 신뢰구간 0.29–1.24 · 신뢰구간이 1을 포함하므로 통계적으로 유의한 관련성이 확인되지 않음.</div>
+        <div class="stat-row"><span>수입 여부와 반복 보고 OR</span><strong>OR = 0.60</strong></div>
+        <div class="small">95% CI: 0.29–1.24 · 신뢰구간이 1을 포함하므로 통계적으로 유의한 관련성이 확인되지 않음.</div>
       </div>
     </div>
     <div class="callout">해석: 반복 보고는 동일 업체의 재보고에 집중되는 경향을 보였다. 다만 보고 업체 수만으로 해당 성분·제형의 전체 공급 업체 수를 판단할 수는 없다.</div>
@@ -572,10 +572,10 @@ footer{
     <div class="grid two">
       <div class="card" style="box-shadow:none;background:#fbfcfe">
         <div id="orTitle" class="kpi-label">수입 완제품 vs 국내 생산품</div>
-        <div id="orValue" class="kpi-value">1.63배</div>
-        <div id="orCI" class="kpi-note">95% 신뢰구간 1.14–2.32</div>
+        <div id="orValue" class="kpi-value">OR = 1.63</div>
+        <div id="orCI" class="kpi-note">95% CI: 1.14–2.32</div>
         <div class="chart-wrap" style="margin-top:15px"><svg id="orPlot" viewBox="0 0 520 150" role="img" aria-label="오즈비와 95퍼센트 신뢰구간"></svg></div>
-        <div class="small">세로 기준선 OR=1은 두 집단의 오즈가 같은 기준점. 신뢰구간이 1을 포함하는지 확인필요.</div>
+        <div class="small">기준선 OR = 1은 비교집단과 분석집단의 보고 오즈가 같음을 의미한다. 95% 신뢰구간이 1을 포함하면 통계적으로 유의한 차이가 확인되지 않는다.</div>
       </div>
       <div>
         <h3>보고 사유의 차이</h3>
@@ -591,9 +591,9 @@ footer{
   <div class="card" style="margin-top:16px">
     <h3>원료 제조국 분석</h3>
     <div class="grid three">
-      <div><div class="metric">3,204</div><div class="metric-sub">DMF가 연결된 단일 성분 품목·연도</div></div>
+      <div><div class="metric">3,204</div><div class="metric-sub">DMF가 연결된 단일 성분 품목·연도 관측치</div></div>
       <div><div class="metric">63건</div><div class="metric-sub">해당 하위표본의 공급부족 보고</div></div>
-      <div><div class="metric">2.58 OR</div><div class="metric-sub">중국·인도 소재 제조소 비중 OR</div></div>
+      <div><div class="metric">OR = 2.58</div><div class="metric-sub">중국·인도 소재 제조소 비중의 오즈비</div></div>
     </div>
 </section>
 
@@ -602,9 +602,9 @@ footer{
     <h2>2025년 위험군 선별 성능</h2><p class="lead">2023–2024년 자료로 학습하고, 시간상 이후인 2025년 품목에 적용한 후향적 평가.</p>
     <div class="grid kpis">
       <div class="card"><div class="kpi-label">평가 품목</div><div class="kpi-value">2,491</div><div class="kpi-note">2025년</div></div>
-      <div class="card"><div class="kpi-label">위험군 규모</div><div class="kpi-value">249</div><div class="kpi-note">상위 10%</div></div>
-      <div class="card"><div class="kpi-label">실제 보고 품목</div><div class="kpi-value">41</div><div class="kpi-note">2025년 관측</div></div>
-      <div class="card"><div class="kpi-label">위험군 포착률</div><div class="kpi-value">14.6%</div><div class="kpi-note">6 / 41개</div></div>
+      <div class="card"><div class="kpi-label">위험군 규모</div><div class="kpi-value">249</div><div class="kpi-note">평가 품목 2,491개 중 상위 10%</div></div>
+      <div class="card"><div class="kpi-label">실제 보고 품목</div><div class="kpi-value">41</div><div class="kpi-note">2025년 실제 보고 품목</div></div>
+      <div class="card"><div class="kpi-label">위험군 포착률</div><div class="kpi-value">14.6%</div><div class="kpi-note">6 / 41개 실제 보고 품목</div></div>
     </div>
     <div class="grid two">
       <div>
@@ -622,7 +622,7 @@ footer{
         <h3>집단별 보고율</h3>
         <div class="stat-row"><span>위험군 249개 중 보고</span><strong>6개 · 2.4%</strong></div><div class="barline"><span style="width:80%;background:#398568"></span></div>
         <div class="stat-row"><span>그 외 2,242개 중 보고</span><strong>35개 · 1.6%</strong></div><div class="barline"><span style="width:53.3%;background:#B4D2BE"></span></div>
-        <div class="metric">AUC 0.65</div><div class="metric-sub">비교 모형 중 GBM의 2025년 AUC가 가장 높아 적용</div>
+        <div class="metric">AUC = 0.65</div><div class="metric-sub">비교 모형 중 GBM의 2025년 AUC가 가장 높아 적용</div>
       </div>
     </div>
     <div class="warning">위험군의 보고율은 그 외 집단보다 높았지만, 실제 보고 품목의 85.4%는 위험군 밖에 있었음. 구조 정보만으로 감시 대상을 확정하기보다, 의료기관·약국의 주문 미충족과 도매 재고 감소 같은 현장 신호를 함께 반영해야 함.</div>
@@ -662,16 +662,7 @@ document.querySelectorAll('[data-or]').forEach(b=>b.addEventListener('click',()=
  document.querySelectorAll('[data-or]').forEach(x=>x.classList.toggle('active',x===b));drawOR(b.dataset.or);
 }));
 drawOR('finished');
-document.getElementById('makeQr').addEventListener('click',()=>{
- const url=document.getElementById('publicUrl').value.trim(),frame=document.getElementById('qrFrame');
- if(!url||!/^https?:\/\//i.test(url)){frame.textContent='https://로 시작하는 공개 주소를 입력해줘.';return;}
- if(!window.QRCode){const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=()=>make(url);s.onerror=()=>frame.textContent='QR 라이브러리를 불러오지 못했어. 인터넷 연결을 확인해줘.';document.head.appendChild(s);}else make(url);
- function make(u){frame.innerHTML='';new QRCode(frame,{text:u,width:150,height:150,colorDark:'#981b45',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});}
-});
-document.getElementById('copyUrl').addEventListener('click',async()=>{
- const v=document.getElementById('publicUrl').value.trim();if(!v)return;
- try{await navigator.clipboard.writeText(v);alert('주소를 복사했어.');}catch(e){alert('주소를 선택해 직접 복사해줘.');}
-});
+
 </script>
 </body>
 </html>
