@@ -91,7 +91,7 @@
 
 ## 7. 분석 코드 실행 안내
 ### 실행 방법
-1. 필요 패키지 설치: pip install pandas numpy scipy statsmodels scikit-learn openpyxl pdfplumber matplotlib pillow jupyter
+1. 필요 패키지 설치: `pip install pandas numpy scipy statsmodels scikit-learn openpyxl pdfplumber matplotlib pillow jupyter`
 2. `code/` 폴더에서 노트북을 **01 → 10 번호 순서대로** 실행 (앞 노트북의 결과를 뒤 노트북이 읽음)
 3. `python check_results.py`로 논문 수치와 자동 대조
 
