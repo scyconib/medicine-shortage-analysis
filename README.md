@@ -1,7 +1,7 @@
 # 국내 의약품 공급부족의 반복 보고와 수입 구조 분석
 ### 공공데이터 연계 및 로지스틱 회귀
 
-**▶ [인터랙티브 웹 시연 바로가기](https://scyconib.github.io/medicine-shortage-analysis/medicine%20shortage%20demo.html)**
+**▶ [인터랙티브 웹 시연 바로가기]\[https://github.com/scyconib/medicine-shortage-analysis/blob/main/index.html](https://github.com/scyconib/medicine-shortage-analysis/blob/main/index.html)**
 
 - **목적**: 공급부족의 반복 보고와 완제품 수입 구조의 연관성을 공공데이터로 분석
 - **핵심 결과**: 수입 완제품의 보고 오즈비 **1.63** (95% CI 1.14–2.32) / 구조 변수만으로 만든 위험군은 2025년 보고 41개 중 **6개(14.6%)** 포착
